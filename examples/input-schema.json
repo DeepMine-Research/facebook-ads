@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "advertisers": {
+      "type": "array"
+    },
+    "country": {
+      "type": "string"
+    },
+    "maxAdsPerQuery": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "activeStatus": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "all"
+      ]
+    }
+  },
+  "required": [],
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false
+}

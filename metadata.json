@@ -1,0 +1,15 @@
+{
+  "repo": "facebook-ads",
+  "actor": "deepmine/facebook-ads",
+  "homepage": "https://apify.com/deepmine/facebook-ads",
+  "description": "Facebook Ads via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "topics": [
+    "facebook-ads",
+    "meta-ad-library",
+    "ad-research",
+    "apify-actor",
+    "apify-api",
+    "mcp-server",
+    "n8n-workflow"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "actor": "deepmine/facebook-ads",
+  "verifiedOnUtc": "2026-11-30",
+  "source": "public API",
+  "inputFields": [
+    "advertisers",
+    "country",
+    "maxAdsPerQuery",
+    "activeStatus"
+  ],
+  "outputFields": {
+    "pageName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "adText": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "headline": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "adLibraryUrl": {
+      "type": "string"
+    },
+    "landingUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "platforms": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "isActive": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Ad",
+      "description": "One ad delivered to the dataset.",
+      "usdPerEvent": {
+        "FREE": "0.00055",
+        "BRONZE": "0.00045",
+        "SILVER": "0.00039",
+        "GOLD": "0.00034",
+        "PLATINUM": "0.00034",
+        "DIAMOND": "0.00034"
+      },
+      "oneTime": false
+    }
+  ],
+  "defaultBuild": "0.4.2",
+  "pricingEffectiveSince": "2026-11-21T21:47:37.422Z"
+}
