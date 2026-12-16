@@ -9,13 +9,67 @@ Collect public ads from the Meta Ad Library by advertiser, keyword, or library U
 >
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
-Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+## Copy-paste quickstart
+
+Each snippet runs [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) by its permanent Actor ID, `wzZZyjZ3cBiGxpCix`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above. The scripts under [Quick start](#quick-start) call the older Facebook Ads Actor.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("wzZZyjZ3cBiGxpCix").call(  # Meta Ad Library
+    run_input={
+        "searchQueries": ["protein powder"],
+        "country": "US",
+        "maxAdsPerQuery": 10,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('wzZZyjZ3cBiGxpCix').call( // Meta Ad Library
+  {
+    searchQueries: ['protein powder'],
+    country: 'US',
+    maxAdsPerQuery: 10,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/deepmine~meta-ad-library/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"advertisers":["15087023444"],"country":"US","maxAdsPerQuery":5,"activeStatus":"active"}'
+curl -sS -X POST "https://api.apify.com/v2/acts/wzZZyjZ3cBiGxpCix/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"searchQueries":["protein powder"],"country":"US","maxAdsPerQuery":10}'
 ```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 active US ads for one keyword.
+- [`advertiser-active-ads.json`](examples/presets/advertiser-active-ads.json): 25 active ads from one advertiser Page ID, with ad details.
+- [`instagram-video-ads.json`](examples/presets/instagram-video-ads.json): 25 US video ads shown on Instagram for one keyword.
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/meta-ad-library` works too (`deepmine~meta-ad-library` in REST URLs).
 
 ## Quick start
 
