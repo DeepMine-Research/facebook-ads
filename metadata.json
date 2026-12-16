@@ -1,15 +1,19 @@
 {
   "repo": "facebook-ads",
   "actor": "deepmine/facebook-ads",
-  "homepage": "https://apify.com/deepmine/facebook-ads",
-  "description": "Facebook Ads via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "homepage": "https://apify.com/deepmine/meta-ad-library",
+  "description": "Facebook Ads Library scraper by advertiser Page ID on Apify: ad text, headlines, landing pages and creatives. Python, Node.js, cURL, n8n and MCP examples.",
   "topics": [
-    "facebook-ads",
-    "meta-ad-library",
-    "ad-research",
+    "apify",
     "apify-actor",
-    "apify-api",
-    "mcp-server",
-    "n8n-workflow"
+    "facebook-ads",
+    "facebook-ads-library",
+    "meta-ad-library",
+    "meta-ads",
+    "ad-library-api",
+    "ad-research",
+    "competitive-intelligence",
+    "mcp",
+    "n8n"
   ]
 }

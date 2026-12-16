@@ -2,6 +2,21 @@
 
 Collect public ads from the Meta Ad Library by advertiser, keyword, or library URL. The examples call the hosted [Apify Actor](https://apify.com/deepmine/facebook-ads) and return its default dataset as JSON.
 
+> **Use Meta Ad Library for new projects.** The [Facebook Ads](https://apify.com/deepmine/facebook-ads) Actor these examples call is deprecated on Apify. [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) takes the same `advertisers`, `country`, `maxAdsPerQuery` and `activeStatus` input, accepts Page IDs, and returns the output fields listed below.
+>
+> <!-- price-sync: actor=deepmine/meta-ad-library -->
+> **All-in price, checked December 15, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, ad details and EU reach included, with no start fee.
+>
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~meta-ad-library/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"advertisers":["15087023444"],"country":"US","maxAdsPerQuery":5,"activeStatus":"active"}'
+```
+
 ## Quick start
 
 Set `APIFY_TOKEN` in your shell using your [Apify integrations settings](https://console.apify.com/settings/integrations). Run one example from the repository root. Each live invocation starts a separate run and may incur charges.
@@ -45,7 +60,7 @@ Selected dataset fields. Availability varies by record and input settings.
 
 ## Pricing
 
-Pricing checked on 2026-11-30 UTC. Prices are in USD per 1,000 events. Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/facebook-ads/pricing) before running at scale.
+Pricing checked on 2026-12-15 UTC. Prices are in USD per 1,000 events. Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/facebook-ads/pricing) before running at scale.
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
