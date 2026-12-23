@@ -1,12 +1,33 @@
 # Facebook Ads
 
-Collect public ads from the Meta Ad Library by advertiser, keyword, or library URL. The examples call the hosted [Apify Actor](https://apify.com/deepmine/facebook-ads) and return its default dataset as JSON.
+## Switch from Apify's Facebook Ads Scraper in 10 seconds
 
-> **Use Meta Ad Library for new projects.** The [Facebook Ads](https://apify.com/deepmine/facebook-ads) Actor these examples call is deprecated on Apify. [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) takes the same `advertisers`, `country`, `maxAdsPerQuery` and `activeStatus` input, accepts Page IDs, and returns the output fields listed below.
->
-> <!-- price-sync: actor=deepmine/meta-ad-library -->
-> **All-in price, checked December 15, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, ad details and EU reach included, with no start fee.
->
+**From $0.10/1K Meta ads, all-in, $0 start, no login. 34x cheaper than the most used Facebook ads library scraper on Apify.** Change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("apify/facebook-ads-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/meta-ad-library").call(run_input=run_input)
+```
+
+<!-- price-sync: actor=deepmine/meta-ad-library -->
+| Price per 1,000 ads | This Actor | `apify/facebook-ads-scraper` | Cheaper |
+| --- | ---: | ---: | ---: |
+| Free | **$0.13** | $5.80 | 44x |
+| Starter | **$0.13** | $5.00 | 38x |
+| Scale | **$0.11** | $4.20 | 38x |
+| Business | **$0.10** | $3.40 | 34x |
+| Start fee | **$0** | None listed | |
+
+USD per 1,000 ads, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+
+**Input mapping:** `startUrls`, `resultsLimit`, `isDetailsPerAd`, `activeStatus`, `sorting` and the date filters are read as they are. Ad details are in the price. Not offered: product prices from the advertiser's store.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/meta-ads.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/meta-ads.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/meta-ads.json) files for this job, the [switch guide](https://preternix.com/switch/facebook-meta/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
+Collect public ads from the Meta Ad Library by advertiser, keyword or library URL.
+
+> **Use Meta Ad Library for new projects.** The scripts in [examples](examples) call the older [Facebook Ads](https://apify.com/deepmine/facebook-ads) Actor, which is deprecated on Apify. [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) takes the same `advertisers`, `country`, `maxAdsPerQuery` and `activeStatus` input, accepts Page IDs, and returns the output fields listed below.
+
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -116,11 +137,12 @@ Selected dataset fields. Availability varies by record and input settings.
 
 ## Pricing
 
-Pricing checked on 2026-12-15 UTC. Prices are in USD per 1,000 events. Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/facebook-ads/pricing) before running at scale.
+USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check current pricing of [Meta Ad Library](https://apify.com/deepmine/meta-ad-library/pricing) and [Facebook Ads](https://apify.com/deepmine/facebook-ads/pricing) before running at scale.
 
-| Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
+| Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Ad | $0.55 | $0.45 | $0.39 | $0.34 | $0.34 | $0.34 | One ad delivered to the dataset. |
+| This Actor, Meta Ad Library: ad | $0.13 | $0.13 | $0.11 | $0.10 | $0.10 | $0.10 | One ad delivered to the dataset. |
+| Facebook Ads (deprecated): ad | $0.55 | $0.45 | $0.39 | $0.34 | $0.34 | $0.34 | One ad delivered to the dataset. |
 
 ## SDK examples
 
@@ -165,6 +187,8 @@ export async function runActor(payload, token) {
 
 ## MCP
 
+This file calls the older Facebook Ads Actor. For Meta Ad Library, use the ready files at the top.
+
 Merge [mcp/config.json](mcp/config.json) into your MCP client configuration and replace `YOUR_APIFY_TOKEN` in your local copy. The [Apify MCP server](https://docs.apify.com/mcp) runs via `npx` with Node.js 22 or later.
 
 ```json
@@ -190,6 +214,8 @@ Merge [mcp/config.json](mcp/config.json) into your MCP client configuration and 
 Example prompt: Fetch up to five active US ads for advertiser 15087023444. Return ad links and headlines.
 
 ## n8n
+
+This file calls the older Facebook Ads Actor. For Meta Ad Library, use the ready files at the top.
 
 Import [n8n/workflow.json](n8n/workflow.json). In **Run Actor**, select a Header Auth credential with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`, using your own token. Start the manual trigger to run the HTTP Request node and read the dataset.
 
