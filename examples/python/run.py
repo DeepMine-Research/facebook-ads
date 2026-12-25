@@ -12,7 +12,7 @@ def run_actor(payload, token):
     from apify_client import ApifyClient
 
     client = ApifyClient(token=token)
-    run = client.actor("deepmine/facebook-ads").call(run_input=payload)
+    run = client.actor("deepmine/meta-ad-library").call(run_input=payload)
     # apify-client 3 returns the run as an object, older versions as a dict
     if run is not None and not isinstance(run, dict):
         run = {"status": run.status, "defaultDatasetId": run.default_dataset_id}

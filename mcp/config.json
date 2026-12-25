@@ -1,12 +1,12 @@
 {
   "mcpServers": {
-    "facebook-ads": {
+    "meta-ad-library": {
       "command": "npx",
       "args": [
         "-y",
         "@apify/actors-mcp-server@0.23.0",
         "--tools",
-        "deepmine/facebook-ads",
+        "deepmine/meta-ad-library",
         "--no-telemetry-enabled"
       ],
       "env": {

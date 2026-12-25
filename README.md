@@ -18,7 +18,7 @@
 | Business | **$0.10** | $3.40 | 34x |
 | Start fee | **$0** | None listed | |
 
-USD per 1,000 ads, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+USD per 1,000 ads, Apify Store list prices checked December 24, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
 
 **Input mapping:** `startUrls`, `resultsLimit`, `isDetailsPerAd`, `activeStatus`, `sorting` and the date filters are read as they are. Ad details are in the price. Not offered: product prices from the advertiser's store.
 
@@ -26,13 +26,24 @@ USD per 1,000 ads, Apify Store list prices checked December 22, 2026. The headli
 
 Collect public ads from the Meta Ad Library by advertiser, keyword or library URL.
 
-> **Use Meta Ad Library for new projects.** The scripts in [examples](examples) call the older [Facebook Ads](https://apify.com/deepmine/facebook-ads) Actor, which is deprecated on Apify. [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) takes the same `advertisers`, `country`, `maxAdsPerQuery` and `activeStatus` input, accepts Page IDs, and returns the output fields listed below.
+> **Coming from the older [Facebook Ads](https://apify.com/deepmine/facebook-ads) Actor?** It is deprecated on Apify. Change the Actor ID to `deepmine/meta-ad-library` and keep your input: `advertisers`, `country`, `maxAdsPerQuery` and `activeStatus` have the same names, and an ad costs $0.13 instead of $0.45 per 1,000 on Starter. All examples here use the new Actor.
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
+### Switch from Curious Coder in 10 seconds
+
+Change the Actor ID to `deepmine/meta-ad-library`. The last column says what happens to a saved input.
+
+<!-- price-sync: ignore -->
+| You use today | Starter | Business | Cheaper | Your input |
+| --- | ---: | ---: | ---: | --- |
+| `curious_coder/facebook-ads-library-scraper` | $0.75 to **$0.13** | $0.75 to **$0.10** | **5x** | `urls`, `count` and `limitPerSource` are read as they are |
+
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. Compare a small run with the columns your code reads before you move a schedule.
+
 ## Copy-paste quickstart
 
-Each snippet runs [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) by its permanent Actor ID, `wzZZyjZ3cBiGxpCix`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above. The scripts under [Quick start](#quick-start) call the older Facebook Ads Actor.
+Each snippet runs [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) by its permanent Actor ID, `wzZZyjZ3cBiGxpCix`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above.
 
 Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
 
@@ -59,7 +70,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -86,7 +97,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/wzZZyjZ3cBiGxpCix/run-sync-get-d
   -d '{"searchQueries":["protein powder"],"country":"US","maxAdsPerQuery":10}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/wzZZyjZ3cBiGxpCix/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQueries\":[\"protein powder\"],\"country\":\"US\",\"maxAdsPerQuery\":10}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "c480ec3a-3ff1-5b08-96bd-c234ea5ce162",
+      "name": "Meta Ad Library",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/wzZZyjZ3cBiGxpCix/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"searchQueries":["protein powder"],"country":"US","maxAdsPerQuery":10}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-meta-ad-library": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/meta-ad-library"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 active US ads for one keyword.
 - [`advertiser-active-ads.json`](examples/presets/advertiser-active-ads.json): 25 active ads from one advertiser Page ID, with ad details.
@@ -108,7 +182,7 @@ Use `--dry-run` to print the input without installing the SDK, setting a token, 
 
 ## Example input
 
-Fetch up to five active US ads for the advertiser in the Actor’s example. See the [Actor input form](https://apify.com/deepmine/facebook-ads/input-schema) for more options.
+Fetch up to five active US ads for the advertiser in the Actor’s example. See the [Actor input form](https://apify.com/deepmine/meta-ad-library/input-schema) for more options.
 
 ```json
 {
@@ -137,12 +211,11 @@ Selected dataset fields. Availability varies by record and input settings.
 
 ## Pricing
 
-USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check current pricing of [Meta Ad Library](https://apify.com/deepmine/meta-ad-library/pricing) and [Facebook Ads](https://apify.com/deepmine/facebook-ads/pricing) before running at scale.
+USD per 1,000 events, checked December 24, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/meta-ad-library/pricing) before running at scale.
 
 | Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| This Actor, Meta Ad Library: ad | $0.13 | $0.13 | $0.11 | $0.10 | $0.10 | $0.10 | One ad delivered to the dataset. |
-| Facebook Ads (deprecated): ad | $0.55 | $0.45 | $0.39 | $0.34 | $0.34 | $0.34 | One ad delivered to the dataset. |
+| Ad | $0.13 | $0.13 | $0.11 | $0.10 | $0.10 | $0.10 | One ad delivered to the dataset. |
 
 ## SDK examples
 
@@ -155,7 +228,7 @@ def run_actor(payload, token):
     from apify_client import ApifyClient
 
     client = ApifyClient(token=token)
-    run = client.actor("deepmine/facebook-ads").call(run_input=payload)
+    run = client.actor("deepmine/meta-ad-library").call(run_input=payload)
     # apify-client 3 returns the run as an object, older versions as a dict
     if run is not None and not isinstance(run, dict):
         run = {"status": run.status, "defaultDatasetId": run.default_dataset_id}
@@ -170,7 +243,7 @@ def run_actor(payload, token):
 export async function runActor(payload, token) {
   const { ApifyClient } = await import('apify-client');
   const client = new ApifyClient({ token });
-  const run = await client.actor("deepmine/facebook-ads").call(payload);
+  const run = await client.actor("deepmine/meta-ad-library").call(payload);
   if (run?.status !== 'SUCCEEDED' || !run.defaultDatasetId) {
     throw new Error('Actor run did not succeed; check Apify Console.');
   }
@@ -187,20 +260,18 @@ export async function runActor(payload, token) {
 
 ## MCP
 
-This file calls the older Facebook Ads Actor. For Meta Ad Library, use the ready files at the top.
-
 Merge [mcp/config.json](mcp/config.json) into your MCP client configuration and replace `YOUR_APIFY_TOKEN` in your local copy. The [Apify MCP server](https://docs.apify.com/mcp) runs via `npx` with Node.js 22 or later.
 
 ```json
 {
   "mcpServers": {
-    "facebook-ads": {
+    "meta-ad-library": {
       "command": "npx",
       "args": [
         "-y",
         "@apify/actors-mcp-server@0.23.0",
         "--tools",
-        "deepmine/facebook-ads",
+        "deepmine/meta-ad-library",
         "--no-telemetry-enabled"
       ],
       "env": {
@@ -214,8 +285,6 @@ Merge [mcp/config.json](mcp/config.json) into your MCP client configuration and 
 Example prompt: Fetch up to five active US ads for advertiser 15087023444. Return ad links and headlines.
 
 ## n8n
-
-This file calls the older Facebook Ads Actor. For Meta Ad Library, use the ready files at the top.
 
 Import [n8n/workflow.json](n8n/workflow.json). In **Run Actor**, select a Header Auth credential with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`, using your own token. Start the manual trigger to run the HTTP Request node and read the dataset.
 

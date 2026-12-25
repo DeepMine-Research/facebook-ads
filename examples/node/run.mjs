@@ -8,7 +8,7 @@ const DEFAULT_INPUT = new URL('../input.json', import.meta.url);
 export async function runActor(payload, token) {
   const { ApifyClient } = await import('apify-client');
   const client = new ApifyClient({ token });
-  const run = await client.actor("deepmine/facebook-ads").call(payload);
+  const run = await client.actor("deepmine/meta-ad-library").call(payload);
   if (run?.status !== 'SUCCEEDED' || !run.defaultDatasetId) {
     throw new Error('Actor run did not succeed; check Apify Console.');
   }

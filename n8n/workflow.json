@@ -1,5 +1,5 @@
 {
-  "name": "facebook-ads (Apify)",
+  "name": "meta-ad-library (Apify)",
   "active": false,
   "nodes": [
     {
@@ -16,7 +16,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/deepmine~facebook-ads/run-sync-get-dataset-items",
+        "url": "https://api.apify.com/v2/acts/deepmine~meta-ad-library/run-sync-get-dataset-items",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
